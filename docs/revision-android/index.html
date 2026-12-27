@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quinde POS for Android: app review instructions</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="How to test every feature of Quinde POS for Android, including electronic invoicing.">
+  <meta name="theme-color" content="#FAFAF7">
+  <link rel="canonical" href="https://quindepos.cyrshop.app/revision-android/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/icono.svg">
+  <link rel="stylesheet" href="/assets/estilo.css?v=3">
+  <link rel="stylesheet" href="/assets/guias.css?v=3">
+</head>
+<body>
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="/" aria-label="Quinde POS, inicio">
+      <img src="/assets/icono.png" alt="" width="34" height="34">
+      <span>Quinde<span class="pos">POS</span></span>
+    </a>
+  </div>
+</header>
+<main>
+<article class="guia">
+<header class="guia-cabecera">
+  <div class="contenedor guia-cabecera__in">
+    <h1>App review instructions</h1>
+    <p class="entrada">Quinde POS is a point of sale for small businesses in Ecuador. The app is in Spanish. No account, login or payment is needed.</p>
+  </div>
+</header>
+<div class="contenedor" style="max-width:860px;padding-block:32px 56px">
+<div class="articulo">
+
+<h2>What needs a test file</h2>
+<p>Sales, credit, purchases, quotes, reports and backups work right after installing. Only electronic invoicing needs a file: in Ecuador each business signs its invoices with its own digital certificate (<code>.p12</code>). Use this test certificate, which belongs to an invented person:</p>
+<ul>
+  <li><b>File:</b> <a href="firma-de-prueba.p12" download>firma-de-prueba.p12</a></li>
+  <li><b>Password:</b> <code>Clave123</code></li>
+</ul>
+
+<h2>1. Make a sale</h2>
+<ol>
+  <li>Open the app. In the welcome screens you can tap <b>Lo hago después</b> (do it later). If you set a PIN, remember it.</li>
+  <li>If asked about notifications, choose either option.</li>
+  <li>Go to <b>Productos</b> and tap <b>Producto</b>. Enter a name and a price below $50, and save.</li>
+  <li>Go to <b>Vender</b>, tap <b>Abrir caja</b> (open the cash drawer) and confirm with <b>Abrir</b>.</li>
+  <li>Tap the product, then <b>Cobrar</b>, and confirm the payment.</li>
+</ol>
+
+<h2>2. Turn on electronic invoicing</h2>
+<ol>
+  <li>Download the test certificate to the phone.</li>
+  <li>Go to <b>Más</b> › <b>Facturación electrónica</b> › <b>Datos del negocio y numeración</b>. Fill in and save:
+    <ul>
+      <li><b>RUC:</b> <code>1799999999001</code> (invented)</li>
+      <li><b>Razón social:</b> <code>NEGOCIO DE PRUEBA</code></li>
+      <li><b>Dirección matriz:</b> <code>Quito</code></li>
+    </ul>
+  </li>
+  <li>Open <b>Firma electrónica</b>, tap <b>Elegir archivo .p12</b>, pick the file, type the password and tap <b>Verificar y guardar</b>.</li>
+  <li>Go back and turn on <b>Emitir factura en cada venta</b>. Keep <b>Ambiente</b> on <b>Pruebas</b> (test). Do not switch to <b>Producción</b>.</li>
+  <li>Make another sale. The app creates and signs the invoice and sends it to the test server of the tax authority (SRI).</li>
+</ol>
+
+<h2>Expected result</h2>
+<p>The invoice appears in <b>Ventas</b>. The tax authority <b>will not authorize it</b>, because the business and the certificate are invented. It may show as returned or pending. This is expected, not an app error. The test environment has no legal or tax effect.</p>
+
+<h2>Optional features</h2>
+<ul>
+  <li><b>Google Drive backup</b> (<b>Más</b> › <b>Respaldo</b>) uses your own Google account.</li>
+  <li><b>Email</b> and <b>Bluetooth printer</b> (<b>Más</b> › <b>Impresora y correo</b>) need your own mail server and a thermal printer.</li>
+</ul>
+
+<h2 lang="es">En español</h2>
+<p lang="es">Esta página es para quienes revisan la app en Google Play. La firma es de prueba, de una persona inventada: no sirve para emitir facturas reales. Para tu negocio usa la firma que te entregó tu entidad certificadora.</p>
+
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <div class="contenedor">
+    <span>© 2026 Quinde POS · Android: licencia de uso por RUC</span>
+    <span>Hecho en Ecuador</span>
+  </div>
+</footer>
+</body>
+</html>
